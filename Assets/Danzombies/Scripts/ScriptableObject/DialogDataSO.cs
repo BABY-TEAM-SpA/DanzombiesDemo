@@ -1,12 +1,8 @@
 using UnityEngine;
+using UnityEngine.Localization;
 using System;
 using System.Collections.Generic;
 
-public enum Languages
-{
-    Spanish,
-    English
-}
 
 public enum DialogExpression
 {
@@ -21,7 +17,7 @@ public enum DialogExpression
 [Serializable]
 public class DialogText
 {
-    public Languages language;
+    //public Languages language;
     public string text;
 }
 
@@ -32,6 +28,7 @@ public class Dialog
     public string Character;
     public DialogExpression expression;
     public List<DialogText> texts = new List<DialogText>();
+    public LocalizedString localizedText;
 }
 
 

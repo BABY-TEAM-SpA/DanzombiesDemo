@@ -100,10 +100,7 @@ public class DialogController : UIUserEvent
         string characterName = dialog.Character;
         DialogExpression expression = dialog.expression;
         
-        
-        
-        DialogText dialogText = dialog.texts.FirstOrDefault(x => x.language == GameManager.Instance.Language);
-        fullTextTarget = (dialogText != null) ? dialogText.text : "";
+        fullTextTarget = (dialog.localizedText != null) ? dialog.localizedText.GetLocalizedString() : "";
         
         if (animateWriting && !string.IsNullOrEmpty(fullTextTarget))
         {

@@ -4,12 +4,9 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DanceBarController : Service<DanceBarController>
+public class DanceBarController : MonoBehaviour
 {
     #region [VARIABLES]
-    public bool isActive { private set; get; }
-    public bool IsFilled => isFilled;
-
     [SerializeField] private Sprite iconDefaultState;
     [SerializeField] private DanceBarState[] states;
     [Serializable]
@@ -25,10 +22,7 @@ public class DanceBarController : Service<DanceBarController>
     [SerializeField] private List<Image> flowBars = new List<Image>();
     [SerializeField] private List<Image> beatBars = new List<Image>();
     [SerializeField] private Material beatBarMaterial;
-    [SerializeField] private UiAnimator uiAnimator;
-
-    private FlowState currentState = FlowState.Normal;
-    private bool isFilled;
+    [SerializeField] private Animator uiAnimator;
     private bool materialReady;
     #endregion
 
@@ -37,56 +31,57 @@ public class DanceBarController : Service<DanceBarController>
     #endregion
 
     #region [METHODS]
-    public void Activate(bool activation)
+    
+    public void Show(FlowState state)
     {
-        isActive = activation;
-        uiAnimator?.PlaySequence(activation ? "Open" : "Close");
-        RefreshIcon();
-        RefreshRainbow();
+        RefreshIcon(state); 
+        uiAnimator?.SetBool("isOpen",true); 
+        RefreshIcon(state); 
+        //RefreshRainbow();
+         
+    }
+    public void Hide()
+    {
+        uiAnimator?.SetBool("isOpen",false); 
+        RefreshIcon(); 
+         //RefreshRainbow();
     }
 
     #region Updates
-    public void UpdateFlowBars(int value, int maxFlow, FlowState state)
+    public void UpdateBars(int fill,FlowState state = FlowState.Normal)
     {
-        currentState = state;
-        isFilled = maxFlow > 0 && value == maxFlow;
-        float fill = maxFlow > 0 ? value / (float)maxFlow : 0f;
         Color color = StateColor(state);
-
         foreach (Image bar in flowBars)
         {
             bar.fillAmount = fill;
             bar.color = color;
         }
-
-        RefreshIcon();
-        RefreshRainbow();
+        RefreshIcon(state);
+        //RefreshRainbow();
     }
     #endregion
 
     #region Helpers
-    private void RefreshIcon()
+    private void RefreshIcon(FlowState state = FlowState.None)
     {
-        if (iconImage != null)
-            iconImage.sprite = isActive ? StateIcon(currentState) : iconDefaultState;
+        if (iconImage != null) iconImage.sprite = StateIcon(state);
     }
 
-    private void RefreshRainbow()
+    /*private void RefreshRainbow()
     {
         EnsureMaterial();
         beatBarMaterial.SetFloat("_RainbowEnabled", isActive && isFilled ? 1f : 0f);
-    }
+    }*/
 
     private DanceBarState GetState(FlowState state) => states.FirstOrDefault(s => s.state == state);
-    private Sprite StateIcon(FlowState state) => GetState(state)?.icon ?? iconImage?.sprite ?? default;
-    private Color StateColor(FlowState state) => GetState(state)?.color ?? default;
+    private Sprite StateIcon(FlowState state) => GetState(state)?.icon ?? iconImage?.sprite ?? iconDefaultState;
+    private Color StateColor(FlowState state) => GetState(state)?.color ?? Color.white;
 
     private void EnsureMaterial()
     {
         if (materialReady) return;
         beatBarMaterial = new Material(beatBarMaterial);
-        foreach (Image bar in beatBars)
-            bar.material = beatBarMaterial;
+        foreach (Image bar in beatBars) bar.material = beatBarMaterial;
         materialReady = true;
     }
     #endregion

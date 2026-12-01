@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class FlowFeedbackController : Service<FlowFeedbackController>
 {
     #region [VARIABLES]
+    private bool isActive;
     [SerializeField] private Image frameImg;
     [SerializeField] private Image zombiesImg;
 
@@ -24,17 +25,26 @@ public class FlowFeedbackController : Service<FlowFeedbackController>
     #endregion
 
     #region [METHODS]
-    public void Show(FlowState state)
+    public void Set(FlowState state)
     {
         FlowFeedbackState feedbackState = states.FirstOrDefault(s => s.state == state);
         if (feedbackState == null) return;
-
         frameImg.color = feedbackState.frameColor;
         zombiesImg.sprite = feedbackState.zombiesHud;
+    }
 
+    public void Show()
+    {
+        if (isActive) return;
+        isActive = true;
         OnShow?.Invoke();
     }
 
-    public void Hide() => OnHide?.Invoke();
+    public void Hide()
+    {
+        if(!isActive) return;
+        isActive = false;
+        OnHide?.Invoke();
+    }
     #endregion
 }

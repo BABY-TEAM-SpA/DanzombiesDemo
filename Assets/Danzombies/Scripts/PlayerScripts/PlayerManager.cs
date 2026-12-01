@@ -60,13 +60,10 @@ public class PlayerManager : DanceBrain
     #region RhythmPuzzle - Puzzle
     public void AddTargetPuzzle(DanceZone target)
     {
-        if (target == null) return;
-        
-        DanceZone oldTarget = danceTarget;
-        if (oldTarget == target) return;
-
+        if (TryGetTargetPuzzle(out DanceZone oldTarget) && oldTarget == target) return;
         danceTarget = target;
-        oldTarget?.PlayerLeave(this);
+        DanceBarModel.Instance?.Activate(target.DamageMode == DamageMode.ModificaFlow);
+        //oldTarget?.PlayerLeave(this);
     }
 
     public bool TryGetTargetPuzzle(out DanceZone target)
@@ -79,6 +76,8 @@ public class PlayerManager : DanceBrain
     {
         if (target != danceTarget) return;
         danceTarget = null;
+        DanceBarModel.Instance?.Activate(false);
+        FlowFeedbackController.Instance?.Hide();
     }
     #endregion
 

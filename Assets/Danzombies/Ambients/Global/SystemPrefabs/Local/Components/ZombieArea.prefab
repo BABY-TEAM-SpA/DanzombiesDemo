@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6389598460149910303}
   - component: {fileID: 4809782039690620491}
+  - component: {fileID: 1771126469853456830}
   m_Layer: 0
   m_Name: ZombieArea
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 487237307
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 10
   m_MaskInteraction: 2
   m_Sprite: {fileID: 21300000, guid: 6cc4eaa418ec8814da80e8f6d782f514, type: 3}
@@ -91,3 +92,32 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1771126469853456830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2838502008387195905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b96f79a547026b2498752c916bcf198b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAreaFeedbackElement
+  isBussy: 0
+  onActivated:
+    m_PersistentCalls:
+      m_Calls: []
+  onDance:
+    m_PersistentCalls:
+      m_Calls: []
+  onDeactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  HappyColor: {r: 1, g: 0.25471687, b: 0.8947837, a: 1}
+  NormalColor: {r: 1, g: 0, b: 0.85882354, a: 1}
+  AngryColor: {r: 0.87169814, g: 0, b: 0.3657715, a: 1}
+  _spriteRenderer: {fileID: 4809782039690620491}
+  materialPrefab: {fileID: 2100000, guid: 0c35660cb5fe5dc41947ff69903cf9d8, type: 2}
+  ActiveAlpha: 0.3
+  UnActiveAlpha: 0.1

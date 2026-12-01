@@ -32,7 +32,7 @@ public class UIBeatReceiver : BeatReciever
 
     public override void BeatAction(int beat, BeatManager.BeatType type, int beatTimeMs)
     {
-        if (type == beatType)
+        if (type == beatType && isActive)
             OnBeat?.Invoke();
     }
     

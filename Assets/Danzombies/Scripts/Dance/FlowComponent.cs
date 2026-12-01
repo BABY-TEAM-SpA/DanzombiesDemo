@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
-public enum FlowState { InFlow, Normal, InDanger };
+public enum FlowState { InFlow, Normal, InDanger,None};
 
 public class FlowComponent : MonoBehaviour
 {
@@ -72,14 +72,11 @@ public class FlowComponent : MonoBehaviour
     public void Activate()
     {
         Reset();
-        DanceBarController.Instance?.Activate(true);
-        RefreshUI();
+        SetFlowState();
     }
 
     public void Deactivate()
     {
-        DanceBarController.Instance?.Activate(false);
-        RefreshUI(true);
     }
     #endregion
 
@@ -111,8 +108,7 @@ public class FlowComponent : MonoBehaviour
             if (flow == MaxFlow)
                 OnFlowFilled?.Invoke();
         }
-
-        RefreshUI();
+        SetFlowState();
     }
 
     public void Reset() => SetFlow(maxFlow / 2);
@@ -128,24 +124,19 @@ public class FlowComponent : MonoBehaviour
     #endregion
 
     #region Refresh
-    private void RefreshUI(bool hide = false)
+    private void SetFlowState()
     {
-        DanceBarController.Instance?.UpdateFlowBars(Flow, MaxFlow, State);
-        RefreshFeedback(hide);
+        DanceBarModel.Instance?.UpdateFlow(Flow, MaxFlow, State);
+        RefreshFeedback();
     }
 
-    private void RefreshFeedback(bool hide = false)
+    private void RefreshFeedback()
     {
         FlowFeedbackController feedback = FlowFeedbackController.Instance;
         if (feedback == null) return;
-
-        if (hide) feedback.Hide();
-        else
-        {
-            if (lastShownState == State) return;
-            lastShownState = State;
-            feedback.Show(State);
-        }
+        if (lastShownState == State) return;
+        lastShownState = State;
+        feedback.Set(State);
     }
     #endregion
 

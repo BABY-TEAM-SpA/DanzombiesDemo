@@ -30,22 +30,18 @@ public class PauseManager : Service<PauseManager>
     #region [METHODS]
     public void Pause()
     {
-        Time.timeScale = 0f;
-
-        if (PlayerManager.Player)
-            PlayerManager.Player.InputCtrl.DisableAllInputs();
-
+        //Time.timeScale = 0f; 
+        AudioManager.Instance.PauseSong();
+        PlayerManager.Player?.InputCtrl.DisableAllInputs();
         IsPaused = true;
         OnPause?.Invoke();
     }
 
     public void Resume()
     {
-        Time.timeScale = 1f;
-
-        if (PlayerManager.Player)
-            PlayerManager.Player.InputCtrl.RecoverInputs();
-
+        //Time.timeScale = 1f;
+        AudioManager.Instance?.ResumeSong();
+        PlayerManager.Player?.InputCtrl.RecoverInputs();
         IsPaused = false;
         OnResume?.Invoke();
     }

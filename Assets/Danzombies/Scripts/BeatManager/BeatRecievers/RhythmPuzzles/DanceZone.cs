@@ -102,6 +102,7 @@ public class DanceZone : Dancer
         playersInside = player;
         evaluator.Clear();
         OnPlayerEntered?.Invoke();
+        
     }
 
     public virtual void PlayerLeave(PlayerManager player)
@@ -110,6 +111,7 @@ public class DanceZone : Dancer
         player.RemoveTargetPuzzle(this);
         evaluator.Clear();
         OnPlayerExited?.Invoke();
+        
     }
     #endregion
 
@@ -192,7 +194,7 @@ public class DanceZone : Dancer
         dancers.Clear();
 
         foreach (Transform child in transform)
-            if (child.TryGetComponent<ZombieDanceBrain>(out ZombieDanceBrain zombie))
+            if (child.TryGetComponent<Dancer>(out Dancer zombie))
                 dancers.Add(zombie);
         foreach (Dancer dancer in dancers)
             if (TryGetComponent<Position3D>(out Position3D pos))

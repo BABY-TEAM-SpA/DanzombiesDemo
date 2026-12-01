@@ -92,8 +92,8 @@ public class DanceSequence : MonoBehaviour
 
             case SeqStopMode.StopOnFullFlow:
                 bool isBarFilled = false;
-                if (DanceBarController.Instance)
-                    isBarFilled = DanceBarController.Instance.IsFilled;
+                if (DanceBarModel.Instance)
+                    isBarFilled = DanceBarModel.Instance.IsFilled;
                 if (isBarFilled)
                     StopSequence();
                 return isBarFilled;

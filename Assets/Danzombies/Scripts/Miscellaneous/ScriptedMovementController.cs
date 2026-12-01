@@ -3,7 +3,7 @@ using UnityEngine;
 public class ScriptedMovementController : MonoBehaviour
 {
     #region [VARIABLES]
-    private const float STOP_DISTANCE = 0.1f;
+    [SerializeField] private float STOP_DISTANCE = 0.1f;
     [SerializeField] float RUN_DISTANCE = 10f;
 
     [Header("References")]

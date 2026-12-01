@@ -18,7 +18,7 @@ Shader "Danzombies/ZombieZoneShader"
 
         _Alpha("Alpha", Range(0,1)) = 1
         _BackgroundStrength("Background Strength", Range(0,1)) = 0.5
-        _ActiveState("Active (0 Inactive / 1 Active)", Range(0,1)) = 1
+        _ActiveState("Active", Range(0,1)) = 1
         
         _RainbowColor("Active Color", Color) = (1,1,1,1)
         _InactiveColor("Inactive Color", Color) = (0.4,0.4,0.4,1)

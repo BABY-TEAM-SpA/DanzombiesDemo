@@ -93,13 +93,13 @@ public class PlayerFlowController : MonoBehaviour
     #region Activation
     private void Activate()
     {
-        DanceBarController.Instance?.Activate(true);
+        DanceBarModel.Instance?.Activate(true);
         RefreshUI();
     }
 
     private void Deactivate()
     {
-        DanceBarController.Instance?.Activate(false);
+        DanceBarModel.Instance?.Activate(false);
         RefreshUI();
     }
     #endregion
@@ -154,7 +154,7 @@ public class PlayerFlowController : MonoBehaviour
     #region Refresh
     private void RefreshUI()
     {
-        DanceBarController.Instance?.UpdateFlowBars(Flow, MaxFlow, State);
+        DanceBarModel.Instance?.UpdateFlow(Flow, MaxFlow, State);
         RefreshFeedback();
     }
 
@@ -167,7 +167,7 @@ public class PlayerFlowController : MonoBehaviour
         if (lastShownState == shown) return;
         
         lastShownState = shown;
-        feedback.Show(shown);
+        feedback.Set(shown);
     }
     #endregion
 

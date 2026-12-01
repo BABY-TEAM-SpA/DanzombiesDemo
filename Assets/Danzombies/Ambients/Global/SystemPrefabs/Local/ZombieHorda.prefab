@@ -246,10 +246,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7616565451340806692}
   - component: {fileID: 6771419205934160515}
+  - component: {fileID: 1699586347332263442}
   - component: {fileID: 6031555963687200971}
   - component: {fileID: 3044255623224257621}
   - component: {fileID: 8673488118355739958}
-  - component: {fileID: 1699586347332263442}
   m_Layer: 0
   m_Name: ZombieHorda
   m_TagString: Untagged
@@ -306,6 +306,22 @@ MonoBehaviour:
   OnDanceSequenceFinished:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1699586347332263442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5582055949647408294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e7aa1bd3f36ff24d8f6b31affd911d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasePuzzle
+  debug: 0
+  activateOnStart: 1
+  dancer: {fileID: 6031555963687200971}
+  danceSequence: {fileID: 6771419205934160515}
 --- !u!114 &6031555963687200971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,9 +362,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 5976586730880803271}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 7854617899476475000}
+        m_TargetAssemblyTypeName: ZombieAreaFeedbackElement, Assembly-CSharp
+        m_MethodName: Activate
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -373,9 +389,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 5976586730880803271}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 7854617899476475000}
+        m_TargetAssemblyTypeName: ZombieAreaFeedbackElement, Assembly-CSharp
+        m_MethodName: Activate
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -486,22 +502,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1699586347332263442
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5582055949647408294}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e7aa1bd3f36ff24d8f6b31affd911d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BasePuzzle
-  debug: 0
-  activateOnStart: 1
-  dancer: {fileID: 6031555963687200971}
-  danceSequence: {fileID: 6771419205934160515}
 --- !u!1001 &20434162094458597
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -600,13 +600,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7616565451340806692}
     m_Modifications:
+    - target: {fileID: 1771126469853456830, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
+      propertyPath: onDance.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1771126469853456830, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
+      propertyPath: onDance.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1771126469853456830, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
+      propertyPath: onDance.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7854617899476475000}
+    - target: {fileID: 1771126469853456830, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
+      propertyPath: onDance.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2838502008387195905, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
       propertyPath: m_Name
-      value: ZombieArea
+      value: VisualsArea
       objectReference: {fileID: 0}
     - target: {fileID: 2838502008387195905, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4809782039690620491, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
       propertyPath: m_SortingLayer
@@ -666,8 +682,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6389598460149910303, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
   m_PrefabInstance: {fileID: 8472814058407491014}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &5976586730880803271 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2838502008387195905, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
+--- !u!114 &7854617899476475000 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1771126469853456830, guid: fb4dc46bcfc03ef449b52e198cbc97a0, type: 3}
   m_PrefabInstance: {fileID: 8472814058407491014}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b96f79a547026b2498752c916bcf198b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAreaFeedbackElement
