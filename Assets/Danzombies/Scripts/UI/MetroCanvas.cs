@@ -1,44 +1,34 @@
-using System.Linq;
-using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-[System.Serializable]
-public class InputStateTracker
-{
-    [SerializeField] private UnityEvent onPressed;
-    [SerializeField] private UnityEvent onReleased;
-    private bool state;
-
-    public bool Check(bool currentState)
-    {
-        if (state != currentState)
-        {
-            if (currentState) onPressed?.Invoke();
-            else onReleased?.Invoke();
-            state = currentState;
-        }
-        return currentState;
-    }
-}
-
 public class MetroCanvas : MonoBehaviour
 {
     [SerializeField] private InputActionReference sprintRef;
-    [SerializeField] private InputStateTracker sprintTracker;
-
     [SerializeField] private InputActionReference moveRef;
-    [SerializeField] private InputStateTracker moveTracker;
+    private UI_DeviceReplacer.InputStateTracker comboTracker = new UI_DeviceReplacer.InputStateTracker();
 
     public UnityEvent OnSprintPlusMove;
 
+    private void OnEnable()
+    {
+        sprintRef?.action?.Enable();
+        moveRef?.action?.Enable();
+    }
+
     private void LateUpdate()
     {
-        bool sprinting = sprintTracker.Check(sprintRef.action.IsPressed());
-        bool moving = moveTracker.Check(moveRef.action.ReadValue<Vector2>().x > 0);
+        if (sprintRef == null || moveRef == null) return;
 
-        if (sprinting && moving)
+        bool isSprinting = sprintRef.action.IsPressed();
+        bool isMovingRight = moveRef.action.ReadValue<Vector2>().x > 0.1f;
+
+        bool isComboActive = isSprinting && isMovingRight;
+
+        
+        if (comboTracker.HasChanged(isComboActive) && isComboActive)
+        {
             OnSprintPlusMove?.Invoke();
+        }
     }
 }
