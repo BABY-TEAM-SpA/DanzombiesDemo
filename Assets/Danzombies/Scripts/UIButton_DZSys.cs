@@ -5,9 +5,10 @@ using UnityEngine.UI;
 
 public class UIButton_DZSys : Button
 {
-    public bool selectOnEnable;
     public TMP_Text textRender;
     public float textFadeDuration = 0.2f;
+    public UI_FeedbackElement SelectedFeedback;
+    
     #if UNITY_EDITOR
     protected override void OnValidate()
     {
@@ -16,29 +17,20 @@ public class UIButton_DZSys : Button
         base.OnValidate();
     }
     #endif
-    protected override void Start()
-    {
-        base.Start();
-        if (selectOnEnable && EventSystem.current != null)
-        {
-            EventSystem.current.SetSelectedGameObject(gameObject);
-        }
-    }
-
+    
     protected override void DoStateTransition(SelectionState state, bool instant)
     {
-        if (!gameObject.activeInHierarchy)
-                return;
-
+        if (!gameObject.activeInHierarchy) return;
         Color tintColor;
-
         switch (state)
         {
             case SelectionState.Normal:
                 tintColor = colors.normalColor;
+                SelectedFeedback?.OnInactive();
                 break;
             case SelectionState.Highlighted:
                 tintColor = colors.highlightedColor;
+                SelectedFeedback?.OnHover();
                 break;
             case SelectionState.Pressed:
                 tintColor = colors.pressedColor;
@@ -46,6 +38,7 @@ public class UIButton_DZSys : Button
                 break;
             case SelectionState.Selected:
                 tintColor = colors.selectedColor;
+                SelectedFeedback?.OnActive();
                 break;
             case SelectionState.Disabled:
                 tintColor = colors.disabledColor;

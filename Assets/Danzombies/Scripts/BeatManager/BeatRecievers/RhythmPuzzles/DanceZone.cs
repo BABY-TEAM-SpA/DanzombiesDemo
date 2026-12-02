@@ -10,7 +10,8 @@ public class DanceZone : Dancer
 {
     #region [VARIABLES]
     #region Inspector
-    [SerializeField] private bool isActive;
+    public bool ActivateOnEnablePuzzle = false;
+    private bool isActive;
     //[SerializeField] protected PlayerInputEvent[] playerInputs;
 
     [Header("Dance Zone - Settings")]
@@ -132,17 +133,28 @@ public class DanceZone : Dancer
     #region Dancer - Enable/Disable
     public override void OnEnablePuzzle(RhythmPuzzle puz)
     {
-        base.OnEnablePuzzle(puz);
-        isActive = true;
         puzzle = puz;
-        danceEventBuffer.InvokeEnablePuzzle(puz);
+        base.OnEnablePuzzle(puz);
+        if (ActivateOnEnablePuzzle) Activate();
+    }
+
+    public void Activate()
+    {
+        isActive = true;
+        danceEventBuffer.InvokeEnablePuzzle(puzzle);
     }
 
     public override void OnDisablePuzzle(RhythmPuzzle puz)
     {
         base.OnDisablePuzzle(puz);
+        Unactivate();
+        
+    }
+
+    public void Unactivate()
+    {
         isActive = false;
-        danceEventBuffer.InvokeDisablePuzzle(puz);
+        danceEventBuffer.InvokeDisablePuzzle(puzzle);
     }
 
     public override void OnReseatPuzzle(RhythmPuzzle puz)
