@@ -2,7 +2,7 @@ using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 
-public class AudioMixer : Service<AudioMixer>
+public class AudioMixer : MonoBehaviour
 {
     #region [VARIABLES]
     public Bus MasterBus { get; private set; }
@@ -13,10 +13,9 @@ public class AudioMixer : Service<AudioMixer>
     #endregion
 
     #region [UNITY]
-    protected override void Awake()
+    void Awake()
     {
-        base.Awake();
-
+        
         MasterBus = RuntimeManager.GetBus("bus:/");
         MusicBus = RuntimeManager.GetBus("bus:/Music");
         SFXBus = RuntimeManager.GetBus("bus:/SFX");

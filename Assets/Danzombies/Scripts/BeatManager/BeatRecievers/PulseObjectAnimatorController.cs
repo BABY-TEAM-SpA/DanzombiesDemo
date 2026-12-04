@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class PulseObjectAnimatorController : BeatReciever
 {
-    
+    [SerializeField] bool activeOnStart = false;
     [SerializeField] Animator animator ;
     [SerializeField] AnimatorOverrideController animatorOverrideController;
     [SerializeField]  BeatManager.BeatType beatMode = BeatManager.BeatType.FullBeat;
@@ -12,12 +12,12 @@ public class PulseObjectAnimatorController : BeatReciever
     public void Awake()
     {
         animator = GetComponent<Animator>();
-        if (animatorOverrideController != null)
-        { 
-            animator.runtimeAnimatorController = animatorOverrideController;
-            animator.enabled = true;
-            isActive=true;
-        }
+        if (animatorOverrideController != null)animator.runtimeAnimatorController = animatorOverrideController;
+    }
+
+    private void Start()
+    {
+        if(activeOnStart) isActive = true;
     }
 
     public  void PreBeatAction(int beat, BeatManager.BeatType type)
@@ -27,7 +27,7 @@ public class PulseObjectAnimatorController : BeatReciever
 
     public override void BeatAction(int beat, BeatManager.BeatType type, int beatTimeMs)
     {
-        if(type == BeatManager.BeatType.FullBeat) animator.SetTrigger("Pulse");
+        if(type == beatMode) animator.SetTrigger("Pulse");
         //Debug.Log(counter);
     }
 
