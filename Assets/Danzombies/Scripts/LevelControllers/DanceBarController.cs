@@ -48,7 +48,7 @@ public class DanceBarController : MonoBehaviour
     }
 
     #region Updates
-    public void UpdateBars(int fill,FlowState state = FlowState.Normal)
+    public void UpdateBars(float fill,FlowState state = FlowState.Normal)
     {
         Color color = StateColor(state);
         foreach (Image bar in flowBars)

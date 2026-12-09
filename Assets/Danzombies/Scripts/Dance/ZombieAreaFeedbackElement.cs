@@ -24,12 +24,14 @@ public class ZombieAreaFeedbackElement : Dancer
     
     public override void OnEnablePuzzle(RhythmPuzzle puzzl)
     {
-        onActivated?.Invoke();
+        
         
     }
 
     public void Activate(bool isActive)
     {
+        if(isActive)onActivated?.Invoke();
+        else onDeactivated?.Invoke();
         _spriteRenderer.material.SetFloat("_ActiveState", isActive? 1f : 0f);
     }
 

@@ -143,6 +143,12 @@ public class DialogController : UIUserEvent
         else EndEvent();
     }
 
+    public void Cancel()
+    {
+        isActive = false;
+        dialogRender.gameObject.SetActive(false); 
+    }
+
     protected override void EndEvent()
     {
         

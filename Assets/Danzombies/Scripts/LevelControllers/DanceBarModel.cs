@@ -4,6 +4,7 @@ public class DanceBarModel : Service<DanceBarModel>
 {
     
     private FlowState currentState = FlowState.Normal;
+    private float currentFlow;
     private bool isFilled;
     
    
@@ -29,6 +30,7 @@ public class DanceBarModel : Service<DanceBarModel>
     {
         currentState = state;
         isFilled = maxFlow > 0 && value == maxFlow;
-        float fill = maxFlow > 0 ? value / (float)maxFlow : 0f;
+        currentFlow = maxFlow > 0 ? value / (float)maxFlow : 0f;
+        danceBarController.UpdateBars(currentFlow);
     }
 }
