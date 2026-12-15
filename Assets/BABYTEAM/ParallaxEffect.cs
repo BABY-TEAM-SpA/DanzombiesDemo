@@ -39,7 +39,7 @@ public class ParallaxEffect : MonoBehaviour
     #endregion
 
     #region [UNITY EVENTS]
-    private void Awake()
+    private void Start()
     {
         if (targets == null || targets.Length == 0)
             return;
