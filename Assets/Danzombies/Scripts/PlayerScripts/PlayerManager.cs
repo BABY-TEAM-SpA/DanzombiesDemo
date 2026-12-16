@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 [Serializable]
 public class PlayerManager : DanceBrain
@@ -177,4 +178,9 @@ public class PlayerManager : DanceBrain
 
     public Animator ConfinePlayerCamera() => GetComponent<Animator>();
     #endregion
+
+    public void ApagarGreg(InputAction.CallbackContext context)
+    {
+        danceAnimCtrl.gameObject.SetActive(!danceAnimCtrl.gameObject.activeSelf);
+    }
 }
